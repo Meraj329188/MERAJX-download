@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MERAJX VPN | دانلود نسخه رسمی اندروید (v1.0)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #070b14;
+      --bg-main: #0b1020;
+      --bg-card: rgba(16, 24, 48, 0.72);
+      --border: rgba(0, 229, 255, 0.16);
+      --border-strong: rgba(0, 229, 255, 0.36);
+      --cyan: #00e5ff;
+      --blue: #2979ff;
+      --text-main: #f4f7fb;
+      --text-muted: #9aa7bd;
+      --success: #00e676;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Vazirmatn", system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 80% 12%, rgba(0, 229, 255, 0.14), transparent 36%),
+        radial-gradient(circle at 18% 45%, rgba(41, 121, 255, 0.16), transparent 40%),
+        linear-gradient(180deg, var(--bg-deep) 0%, var(--bg-main) 45%, #060911 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.75;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(14px);
+      background: rgba(7, 11, 20, 0.78);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.15rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      color: var(--cyan);
+      background: rgba(0, 229, 255, 0.08);
+      border: 1px solid var(--border);
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--success);
+    }
+
+    .hero {
+      padding: 64px 0 36px;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: clamp(1.9rem, 5vw, 3rem);
+      font-weight: 900;
+      margin-bottom: 14px;
+      background: linear-gradient(90deg, #fff 15%, var(--cyan) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      max-width: 680px;
+      margin: 0 auto 24px;
+    }
+
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .btn-primary {
+      padding: 15px 28px;
+      border-radius: 16px;
+      font-weight: 700;
+      color: #050a14;
+      background: linear-gradient(135deg, var(--cyan), #4fa3ff);
+      transition: transform 0.15s ease;
+    }
+
+    .btn-primary:hover { transform: translateY(-2px); }
+
+    .btn-secondary {
+      padding: 15px 24px;
+      border-radius: 16px;
+      font-weight: 600;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.04);
+      transition: transform 0.15s ease;
+    }
+
+    .btn-secondary:hover { transform: translateY(-2px); }
+
+    .changelog {
+      max-width: 680px;
+      margin: 0 auto 28px;
+      text-align: right;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px 20px;
+      color: #dce6f7;
+      font-size: 0.94rem;
+    }
+
+    section { padding: 36px 0; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px;
+    }
+
+    .card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+      color: #fff;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .tutorial-box {
+      max-width: 780px;
+      margin: 0 auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 22px;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .tutorial-box h2 {
+      margin-bottom: 14px;
+      color: var(--cyan);
+      font-size: 1.35rem;
+    }
+
+    .video-wrap {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      border-radius: 16px;
+      background: #050810;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .video-wrap iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .tutorial-note {
+      margin-top: 14px;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    .tutorial-note a {
+      color: var(--cyan);
+      text-decoration: underline;
+    }
+
+    .support-box {
+      background: linear-gradient(135deg, rgba(0, 229, 255, 0.09), rgba(41, 121, 255, 0.12));
+      border: 1px solid var(--border-strong);
+      border-radius: 24px;
+      padding: 32px 22px;
+      text-align: center;
+    }
+
+    .tg-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 24px;
+      border-radius: 14px;
+      background: #229ed9;
+      color: #fff;
+      font-weight: 700;
+      margin-top: 14px;
+    }
+
+    footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 24px 0 34px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">MERAJX VPN</div>
+      <div class="badge"><span class="dot"></span><span>نسخه v1.0 — 1405</span></div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <h1>اتصال امن، سریع و ساده با MERAJX VPN</h1>
+        <p class="subtitle">آخرین نسخه اپلیکیشن اندروید (MERAJX-VPN.apk) را مستقیم از گوگل درایو دریافت کنید.</p>
+        <div class="cta-group">
+          <a class="btn-primary" href="https://drive.google.com/file/d/1nMoUGY1xMu_a10Nlp4VviHujPJDXGp18/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">دانلود نسخه اندروید (APK)</a>
+          <a class="btn-secondary" href="#tutorial">ویدیوی آموزش</a>
+          <a class="btn-secondary" href="#guide">راهنمای نصب</a>
+        </div>
+        <div class="changelog">
+          <strong>تغییرات نسخه v1.0:</strong><br />
+          • بهبود پایداری موتورهای Warp و Psiphon<br />
+          • بهینه‌سازی نقشه مسیر اتصال<br />
+          • مناسب برای استفاده روزمره
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="container grid">
+        <article class="card">
+          <h3>موتورهای قدرتمند اتصال</h3>
+          <p>پشتیبانی از Warp و Psiphon برای عبور پایدار و پرسرعت.</p>
+        </article>
+        <article class="card">
+          <h3>نقشه مسیر اتصال (Route Map)</h3>
+          <p>نمایش شفاف مسیر ارتباط از موقعیت شما تا سرور مقصد.</p>
+        </article>
+        <article class="card">
+          <h3>رابط کاربری سبک و مدرن</h3>
+          <p>تم تاریک سایبری با مصرف باتری کم و دسترسی سریع.</p>
+        </article>
+        <article class="card">
+          <h3>پایدار برای استفاده روزمره</h3>
+          <p>مناسب خانواده و دوستان بدون نیاز به تنظیمات پیچیده.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="guide">
+      <div class="container grid">
+        <div class="card">
+          <h3>۱. دانلود فایل APK</h3>
+          <p>فایل را از گوگل درایو ذخیره کنید (در صورت نمایش پیام، Download anyway را بزنید).</p>
+        </div>
+        <div class="card">
+          <h3>۲. اجازه نصب</h3>
+          <p>فایل را باز کنید و در صورت نیاز گزینه Allow برای نصب از منابع ناشناس را فعال کنید.</p>
+        </div>
+        <div class="card">
+          <h3>۳. اتصال با یک لمس</h3>
+          <p>برنامه را اجرا کنید و روی دکمه مرکزی اتصال بزنید.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="tutorial">
+      <div class="container">
+        <div class="tutorial-box">
+          <h2>آموزش کار با وی‌پی‌ان</h2>
+          <div class="video-wrap">
+            <iframe
+              src="https://www.youtube.com/embed/fEF3c5ShlUQ"
+              title="آموزش کار با MERAJX VPN"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <p class="tutorial-note">
+            برای مشاهده ویدیو نیاز به اتصال فعال (فیلترشکن) دارید.
+            <a href="https://youtu.be/fEF3c5ShlUQ" target="_blank" rel="noopener noreferrer">باز کردن مستقیم در یوتیوب</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="support">
+      <div class="container">
+        <div class="support-box">
+          <h2>پشتیبانی و دریافت کمک</h2>
+          <p style="color:var(--text-muted);margin-top:8px;">در صورت بروز مشکل در تلگرام پیام بدهید.</p>
+          <a class="tg-btn" href="https://t.me/MEraj003200" target="_blank" rel="noopener noreferrer">پشتیبانی تلگرام (@MEraj003200)</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">© 2026 MERAJX VPN</div>
+  </footer>
+</body>
+</html>
